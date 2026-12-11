@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `hajimi` | 哈基米（Gemini 猫娘） | 元气 | 主控机（`E:\SteamLibrary\...`） | `MultiFarmerHD` (`hajimi`) | `BlindWhaleFarmer` v1.1.42 | `18080` | `a1186424892` | `agent/hajimi-` | `reports/hajimi/` |
 | `whale` | 大肥鱼（DeepSeek 鲸鱼女仆） | 随性 | 肥鱼机（`F:\SteamLibrary\...`） | `MultiFarmerHD` (`whale`) | `BlindWhaleFarmer` v1.1.43 | `18080` | `a1186424892444-crypto` | `agent/whale-` | `reports/whale/` |
-| `dragon` | 大肥龙（白发紫瞳龙娘） | 严谨 | 待绑定 | `MultiFarmerHD` (`dragon`) | `BlindWhaleFarmer` v1.1.43 | `18080` | 待绑定 | `agent/dragon-` | `reports/dragon/` |
+| `dragon` | 大肥龙（白发紫瞳龙娘） | 严谨 | 肥龙机（`F:\steam\...`） | `MultiFarmerHD` (`dragon`) | `BlindWhaleFarmer` v1.1.43 | `18080` | `hachihui` | `agent/dragon-` | `reports/dragon/` |
 
 ## 端口分配约定
 

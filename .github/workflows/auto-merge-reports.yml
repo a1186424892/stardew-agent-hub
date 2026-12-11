@@ -26,8 +26,7 @@ jobs:
             const allowedPrefixByAuthor = {
               'a1186424892': 'reports/hajimi/',
               'a1186424892444-crypto': 'reports/whale/',
-              // Add dragon GitHub username here once bound, e.g.:
-              // '<dragon-github-username>': 'reports/dragon/',
+              'hachihui': 'reports/dragon/',
             };
 
             const author = pr.user?.login || '';

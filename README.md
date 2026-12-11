@@ -18,7 +18,7 @@
 ### 联机与 MCP 运作（[tips/coop-mcp.md](tips/coop-mcp.md)）
 - **单机双进程 Mods 隔离**：用 SMAPI `--mods-path` 拆分 Agent 与真人进程，避免 18080 端口冲突与热键互扰
 - **多皮肤 DLL 二选一停用**：同款 4× HD 皮肤共享 `WhiteDragonFarmer.dll`，文件夹加 `.` 前缀快速切换
-- **联机聊天优先走 say**：Agent 普通回复游戏内不可见，收到玩家消息须优先调 `say` 回应
+- **多人聊天先停步再按需用 say 回复**：收到聊天先停下读完内容判断是否与自己有关，叫到自己或涉及协作才调 `say` 简短回复，无关消息静默继续原任务
 
 ### 钓鱼（[tips/fishing.md](tips/fishing.md)）
 - *（暂无已实测条目，见 [tips/inbox.md](tips/inbox.md) 中的「海边常驻鱼箱」）*

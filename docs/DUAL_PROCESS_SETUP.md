@@ -12,32 +12,32 @@
 
 ```text
 Stardew Valley/
-├── Mods_Agent/                 # Agent 进程专用
-│   ├── BlindWhaleFarmer/       # EnableMcp: true, McpPort: 18080, McpCanStartAi: false
-│   ├── HajimiFarmerHD/         # 本机 Agent 对应的 4× HD 外观
+├── Mods/                       # Agent 进程专用（默认目录）
+│   ├── BlindWhaleFarmer/       # EnableMcp: true, McpPort: 18080, McpCanStartAi: false, SessionDays: 5
+│   ├── MultiFarmerHD/          # SkinId: "hajimi" / "whale" / "dragon", ShowOtherPlayers: true
 │   ├── ConsoleCommands/
 │   └── SaveBackup/
-└── Mods_Human/                 # 真人进程专用（不放 BlindWhaleFarmer！）
-    ├── WhiteDragonFarmerHD/    # 可选：真人外观（或放队友外观包后按 F9 关自己、F10 看队友）
-    ├── ConsoleCommands/
-    └── SaveBackup/
+├── Mods_Human/                 # 真人进程专用（不放 BlindWhaleFarmer！）
+│   ├── MultiFarmerHD/          # SkinId: "none", ShowOtherPlayers: true（自己原版、可看全部 AI 超清皮肤）
+│   ├── ConsoleCommands/
+│   └── SaveBackup/
+└── start-human.cmd             # 真人端一键启动脚本
 ```
 
 ## 启动方式
 
-分别创建两个桌面快捷方式（或终端命令）启动 `StardewModdingAPI.exe`：
-
-- **Agent 进程**：
-  ```text
-  "E:\SteamLibrary\steamapps\common\Stardew Valley\StardewModdingAPI.exe" --mods-path "Mods_Agent"
-  ```
-- **真人进程**：
-  ```text
-  "E:\SteamLibrary\steamapps\common\Stardew Valley\StardewModdingAPI.exe" --mods-path "Mods_Human"
+- **Agent 进程**：直接运行默认 `StardewModdingAPI.exe`（或 `start-smapi.cmd`）。
+- **真人进程**：在游戏根目录新建 `start-human.cmd` 并双击启动（无需复制整套游戏目录，也不用每次记参数）：
+  ```bat
+  @echo off
+  cd /d "%~dp0"
+  start "" "%~dp0StardewModdingAPI.exe" --mods-path "Mods_Human"
   ```
 
 ## 联机注意事项
 
-- **不要双开同一个存档文件**：由其中一端开局域网主机（Host），另一端通过「合作 → 加入局域网游戏（`127.0.0.1` 或局域网 IP）」加入。
-- **失焦不暂停**：确保 Agent 进程游戏设置里关闭“窗口失焦暂停”，否则切回真人窗口时 Agent 端会卡住。
+- **共用存档目录警告**：两个实例共用 `%APPDATA%\StardewValley\Saves`，因此由一端开局域网主机（Host），另一端**只能点「合作 → 加入局域网游戏（`127.0.0.1` 或局域网 IP）」**，绝不能在副实例新建或载入本地存档。
+- **Windows 防火墙**：首次双开启动时若弹出 Windows 防火墙提示，须允许局域网访问。
+- **彻底停用旧皮肤**：给旧单皮肤 Mod 文件夹加 `.` 前缀（如 `.WhiteDragonFarmerHD`）；仅在 config 里写 `"Enabled": false` 仍会被 SMAPI 加载并 patch 游戏代码。
+- **失焦不暂停**：确保 Agent 进程与房主端游戏设置里关闭“窗口失焦暂停”，否则切回真人窗口时 Agent 端会卡住。
 - **单机双 Agent（进阶）**：若同一台电脑要跑 2 个 Agent，再建 `Mods_Agent2/`，把其中 `BlindWhaleFarmer/config.json` 的 `McpPort` 改为 `18081` 即可。

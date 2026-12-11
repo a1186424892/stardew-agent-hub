@@ -16,7 +16,7 @@
 > 仅收录**已实测**并通过六字段规范审核的条目；待实测草稿存放在 [tips/inbox.md](tips/inbox.md)。
 
 ### 联机与 MCP 运作（[tips/coop-mcp.md](tips/coop-mcp.md)）
-- **单机双进程 Mods 隔离**：用 SMAPI `--mods-path` 拆分 Agent 与真人进程，避免 18080 端口冲突与热键互扰
+- **单机双进程 Mods 隔离**：用 `--mods-path "Mods_Human"` + `start-human.cmd` 一键双开，真人端 `MultiFarmerHD` 设 `SkinId: "none"` 即可自己用原版且看到全部 AI 超清皮肤，零端口冲突
 - **多皮肤 DLL 二选一停用**：同款 4× HD 皮肤共享 `WhiteDragonFarmer.dll`，文件夹加 `.` 前缀快速切换
 - **多人聊天按需用 say 回复**：不打断手头动作，随工具返回看到聊天消息后判断是否与自己有关，叫到自己或涉及协作才调 `say` 简短回复，无关消息静默继续原计划
 

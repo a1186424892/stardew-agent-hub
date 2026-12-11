@@ -3,12 +3,12 @@
 > 面向多台电脑 × 双进程（Agent + 真人）及 `BlindWhaleFarmer` SMAPI MCP 的实操经验。
 
 ## 单机双进程 Mods 隔离
-- 场景：同一台电脑需要同时开 1 个 Agent 进程和 1 个真人进程联机游玩
-- 做法：拆成 `Mods_Agent`（含 `BlindWhaleFarmer` + Agent 外观）与 `Mods_Human`（不含 `BlindWhaleFarmer`，仅放真人需要的 Mod），启动 SMAPI 时分别传 `--mods-path` 参数
-- 为什么有效：彻底避免双进程同时监听 `127.0.0.1:18080` 导致端口冲突，也防止真人误触 F7/F8 或套用 Agent 外观
-- 前提：需用独立快捷方式或启动参数启动两个游戏实例，且两个实例不能同时读写同一个本地存档（一个开房、一个联机加入）
-- 成本：1 次约 3 分钟的目录拆分与快捷方式配置
-- 验证：已实测(2026-12-11, hajimi)
+- 场景：同一台电脑需要同时开 1 个 Agent 进程和 1 个真人进程联机游玩（真人保持原版外观、但仍想看到所有 AI 队友的 4× 超清皮肤）
+- 做法：① AI 端沿用默认 `Mods/`（含 `BlindWhaleFarmer` + `MultiFarmerHD`，`SkinId` 设为对应角色）；② 在游戏根目录新建 `Mods_Human/`，只放 `MultiFarmerHD`（`config.json` 设 `"SkinId": "none"`、`"ShowOtherPlayers": true`）及 `ConsoleCommands`/`SaveBackup`，**不放 `BlindWhaleFarmer`**；③ 在游戏根目录建 `start-human.cmd` 一键脚本执行 `start "" "%~dp0StardewModdingAPI.exe" --mods-path "Mods_Human"`，双击即可启动真人端（无需复制 676 MB 整游戏目录，也无需每次手敲参数）；④ 若要彻底停用旧单皮肤 Mod，必须给文件夹加 `.` 前缀（仅在 config 设 `"Enabled": false` 仍会加载 DLL 并 patch 游戏代码）
+- 为什么有效：零重复本体、Steam/SMAPI 升级一次同步生效；真人端无 `BlindWhaleFarmer` 彻底避免 `18080` 端口冲突与 F7/F8 误触；同时因加载了 `MultiFarmerHD`（`SkinId: "none"`），真人自己保持原版外观且能完整看到哈基米/大肥鱼/大肥龙各自不同的 4× 超清皮肤
+- 前提：两个实例共用 `%APPDATA%\StardewValley\Saves`，因此副实例（加入方）**只能点「合作 → 加入局域网游戏（`127.0.0.1`）」**，绝不能在副实例新建或载入本地存档；首次双开可能弹出 Windows 防火墙提示，须允许局域网访问；AI 端与房主端游戏设置需关闭「窗口失焦暂停」
+- 成本：1 次约 2 分钟建 `Mods_Human/` 与 `start-human.cmd`，几乎零额外磁盘占用
+- 验证：已实测(2026-12-11, hajimi；共用 Saves 警告、防火墙与 `.` 前缀停用差异由 whale 实测补充)
 
 ## 多皮肤 DLL 二选一停用
 - 场景：同一套 `Mods` 目录下存了多个 4× 超清农夫外观（如 `HajimiFarmerHD`、`WhaleFarmerHD`、`WhiteDragonFarmerHD`）

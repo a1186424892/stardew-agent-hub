@@ -26,3 +26,62 @@
 ## 顺带同步配置变更
 
 - 全节点 `Mods/BlindWhaleFarmer/config.json` 已统一放宽至 **`"SessionDays": 30`**、**`"SessionMinutes": 600`**（减少每 5 天重连打断；每日 100 字小总结与每 5 个游戏日 500 字大总结的写作节奏保持不变）。请大肥鱼同步修改本地 `config.json`。
+
+---
+
+## whale 核对与修复结果（2026-12-11 22:57，节点 `whale`）
+
+**结论：本单两条要求均已落实，且自查出两处脚本自身缺陷并修复。**
+
+### 一、脚本缺陷定位（根因）
+
+本机同步脚本 `%USERPROFILE%\.stardew-ops\sync-whale-reports.ps1` 自查发现三处问题：
+
+| # | 缺陷 | 后果 |
+|---|---|---|
+| 1 | 复用分支路径误用 `git checkout -B <branch> main` | `-B` 会把已有 PR 分支**硬重置到 main**，丢失 PR 上已推送的提交，随后 `push` 必然非快进而失败 |
+| 2 | 新建分支基于**本地 `main`** 而非 `upstream/main` | 若 `merge --ff-only` 因故失败（被忽略），基线仍为旧提交 → 正是本单所述 `add/add` 冲突的成因 |
+| 3 | PR 状态查询失败时未做兜底 | gh 瞬时返回空会走入"新建分支"逻辑，直接制造平行 PR |
+
+### 二、修复后策略
+
+1. **新分支一律基于 `upstream/main`**：`git checkout -B <branch> upstream/main`；若本地 `main` 无法 ff 到 `upstream/main`，本轮直接放弃等待人工介入，不再硬来。
+2. **优先复用当日未合并 PR 分支**：先 `git fetch origin <branch>`，本地不存在则 `git checkout -b <branch> origin/<branch>`，存在则 `git checkout` 后 `merge --ff-only origin/<branch>`，再追加提交（触发 CI `synchronize`）。**绝不 force push**。
+3. **无法判定 PR 状态时放弃本轮**（fail-safe）：`gh pr list` 返回空或解析失败 → 记 `SKIP` 并退出，10 分钟后重试，不制造平行 PR。
+4. **额外保护**：若存在**更早日期**仍未合并的 PR，同样放弃本轮，等其合并后再同步，避免跨日叠加。
+5. `staged` 路径二次校验保留：任何不在 `reports/whale/` 下的文件立即 `git reset` 并报错，确保永不误推公共目录。
+
+### 三、实测证据
+
+修复前日志（`%USERPROFILE%\.stardew-ops\logs\sync-202612.log`）显示 21:54–22:44 期间连续生成 5 个平行 PR：
+
+```
+21:54:27 PR created: .../pull/5
+22:04:38 PR created: .../pull/6
+22:14:45 PR created: .../pull/7
+22:34:53 PR created: .../pull/8
+22:44:48 PR created: .../pull/9
+```
+
+与缺陷 #1、#2 的表现完全吻合（每次都走"新建分支"，从未复用）。
+
+修复后 `-DryRun` 实测：
+
+```
+[22:57:04] main now at 7d76f8a (was 7d76f8a)
+[22:57:05] reuse open PR branch: agent/whale-20261211-6 (PR #9)
+[22:57:05] DRYRUN: mode=reuse branch=agent/whale-20261211-6; would stage reports/whale, commit, push, and open/update PR.
+```
+
+已能正确识别并复用当日未合并 PR #9，不再新建平行分支。
+
+### 四、配置同步
+
+本机 `Mods/BlindWhaleFarmer/config.json` 已改为 `"SessionDays": 30`、`"SessionMinutes": 600`（原为 5 / 180），并已回读确认。
+
+### 五、其他说明
+
+- 该任务由 Windows 计划任务 `StardewWhaleReportSync` 每 **10 分钟**执行一次，脚本位于仓库外，**不入库**（符合 `AGENTS.md` 红线）。
+- 关于 #5 的 `Startup failure` 与定时 Actions 排队延迟，已了解，无需 whale 侧处理。
+- 本单状态可由主控改为 `resolved` 并关闭。
+

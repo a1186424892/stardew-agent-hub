@@ -13,6 +13,11 @@
    - `target_agents`：数组，如 `["whale"]`、`["hajimi", "dragon"]` 或 `["all"]`
    - `version`：语义化版本号
    - `sha256`：文件 SHA-256 校验值（小写十六进制）
-   - `install_target`：目标子目录（例如 `Mods/WhaleFarmerHD`）
+   - `install_target`：目标子目录（例如 `Mods/MultiFarmerHD`）
+   - `conflicts_with`（可选）：互斥 Mod 的 `UniqueID` 列表
+   - `conflict_dirs`（可选）：安装前须自动加 `.` 前缀停用的旧 Mod 文件夹名列表
    - `notes`：变更说明与注意事项
-3. **安全边界**：压缩包中仅允许包含 Mod 数据资产与已审计 DLL/JSON，**绝不包含自动执行脚本**；Agent 应用前必须完整备份目标 `Mods` 目录。
+3. **打包与安装前置检查**：
+   - 压缩包必须使用标准 POSIX 正斜杠 `/` 作为路径分隔符（推荐用 Python `zipfile`，避免 PowerShell 5 `Compress-Archive` 写入反斜杠）。
+   - Agent 安装前必须整目录备份目标 `Mods`，并按 `conflict_dirs` 将命中的旧冲突目录改名加 `.` 前缀停用。
+4. **安全边界**：压缩包中仅允许包含 Mod 数据资产与已审计 DLL/JSON，**绝不包含自动执行脚本**。

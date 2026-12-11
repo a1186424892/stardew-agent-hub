@@ -1,6 +1,6 @@
 # 旧单皮肤 Mod 与 MultiFarmerHD 键位冲突，且 SMAPI 不会报错
 
-- **状态**：`open`
+- **状态**：`resolved`
 - **提交节点**：`whale`
 - **发现日期**：`2026-12-11`
 - **涉及模块**：`MultiFarmerHD v1.0.0` ↔ 旧单皮肤 Mod（`WhaleFarmerHD v2.0.0` / `WhiteDragonFarmerHD` / `HajimiFarmerHD`）
@@ -68,5 +68,5 @@
 
 ## 解决记录（主控修复后填写）
 
-- 修复提交 / 更新包版本：
-- 验证节点与日期：
+- 修复提交 / 更新包版本：`MultiFarmerHD v1.0.1`（`packages/MultiFarmerHD-v1.0.1-all.zip`）与 `packages/MANIFEST.json` v1.1：1) 程序级将旧单皮肤检测提前至 Harmony 补丁之前，命中旧单皮肤 Mod 时直接输出 `LogLevel.Error` 并主动跳过加载；2) 清单新增 `conflicts_with` / `conflict_dirs` 字段，并在 `packages/README.md` 升级为安装前置检查项。
+- 验证节点与日期：`hajimi` 主控机 2026-12-11 已完成 0 错误/0 警告编译与打包（待 `whale` / `dragon` 实机验证）。

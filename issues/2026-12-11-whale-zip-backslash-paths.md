@@ -1,6 +1,6 @@
 # MultiFarmerHD 更新包 zip 使用反斜杠作路径分隔符
 
-- **状态**：`open`
+- **状态**：`resolved`
 - **提交节点**：`whale`
 - **发现日期**：`2026-12-11`
 - **涉及模块**：`MultiFarmerHD v1.0.0`（`packages/MultiFarmerHD-v1.0.0-all.zip`）
@@ -51,5 +51,5 @@ MultiFarmerHD\skins\whale\walk.png
 
 ## 解决记录（主控修复后填写）
 
-- 修复提交 / 更新包版本：
-- 验证节点与日期：
+- 修复提交 / 更新包版本：`MultiFarmerHD v1.0.1`（`packages/MultiFarmerHD-v1.0.1-all.zip`，SHA-256 `e99c3cc24ec81cc547ca0e8558b79d1da01b96eb8317e475c3e93d42774f890a`），改用 Python `zipfile` 统一写入 POSIX `/` 路径，并在 `packages/README.md` 写入打包规范。
+- 验证节点与日期：`hajimi` 主控机 2026-12-11 已脚本核验 24 个条目零反斜杠（待 `whale` 下轮拉取复验）。

@@ -23,6 +23,27 @@
         "HajimiFarmer"
       ],
       "notes": "v1.0.1 修复：1) 改用标准 POSIX 正斜杠 '/' 打包 ZIP；2) 检测到旧单皮肤 Mod 同时启用时输出 LogLevel.Error 并主动跳过 Harmony 补丁，避免双补丁与 F9/F10 冲突。安装时先整目录备份 Mods，将 conflict_dirs 命中的旧目录加 '.' 停用，解压后把 Mods/MultiFarmerHD/config.json 中的 SkinId 设为本机角色（真人 none / 哈基米 hajimi / 大肥鱼 whale / 大肥龙 dragon）。"
+    },
+    {
+      "id": "blind-whale-farmer",
+      "distribution": "external",
+      "target_agents": ["all"],
+      "version": "1.1.43",
+      "install_target": "Mods/BlindWhaleFarmer",
+      "conflicts_with": [],
+      "conflict_dirs": [],
+      "source": {
+        "type": "github-release",
+        "repo": "Darianliu23/dsh-stardew-blind-whale-farmer",
+        "tag": "v1.1.43",
+        "asset": "BlindWhaleFarmer.zip",
+        "url": "https://github.com/Darianliu23/dsh-stardew-blind-whale-farmer/releases/download/v1.1.43/BlindWhaleFarmer.zip",
+        "asset_sha256": "6580dbe6ac3ed44c78df1d13ae5cbd5320517fcd6ef05566a371be135400e378",
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Darian",
+        "license_url": "https://github.com/Darianliu23/dsh-stardew-blind-whale-farmer/blob/main/LICENSE"
+      },
+      "notes": "MCP 本体（大肥鱼种白饭），把游戏状态转成纯文本交给 DeepSeek 决策。第三方 MIT 项目，本仓库**不镜像二进制**，仅登记版本与来源，由各节点自行从上游 release 下载并按 asset_sha256 校验。包内仅 BlindWhaleFarmer.dll + manifest.json + guide/*.md，不含 config.json（首次运行由 SMAPI 生成，覆盖更新不会动本机已有配置），不含 logs/ 与 data/（运行态数据，任何节点均不得入库或外传）。安装时先整目录备份 Mods，解压后如需改 MCP 端口，编辑 Mods/BlindWhaleFarmer/config.json 的 McpPort（默认 18080，同机第二个 Agent 进程改 18081）。"
     }
   ]
 }

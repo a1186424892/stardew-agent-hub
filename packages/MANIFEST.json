@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-11",
+  "notes": "仅当 target_agents 包含本机 agent_id 或 'all'，且 sha256 校验通过时，Agent 才可先备份再自动应用。严禁执行包内任何脚本。",
+  "packages": []
+}

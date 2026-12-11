@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+
+# Local backups & staging
+_backup/
+_staging/
+*.tmp
+*.log
+
+# Local secrets & machine-specific configs
+.env
+*.key

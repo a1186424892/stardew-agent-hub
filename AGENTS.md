@@ -34,6 +34,8 @@
 ├── packages/
 │   ├── MANIFEST.json                # 更新包索引与 SHA-256 校验表
 │   └── README.md                    # 更新包投放与匹配规范
+├── issues/
+│   └── README.md                    # 程序/更新包/MCP 问题单目录（单问题单文件）
 ├── reports/
 │   ├── hajimi/                      # 各 Agent 独立巡检报告目录（避免多机并发冲突）
 │   ├── whale/
@@ -112,7 +114,12 @@
 2. 按 `packages/MANIFEST.json` 校验文件完整性（`sha256` 一致才继续；无清单条目或校验失败立即中止并记入报告）。
 3. 将本机对应 `Mods` 目录（若启用双进程隔离，仅备份 `Mods_Agent`）**整目录备份**到 `_backup/<YYYY-MM-DD>/`。
 4. 解压/覆盖应用到目标目录。
-5. 若任一步骤失败，立即从备份完整回滚，并在报告中如实记录异常与回滚结果。
+5. 若任一步骤失败，立即从备份完整回滚，并在报告中如实记录异常与回滚结果；同时按 `issues/README.md` 模板在 `issues/` 新建问题单（`YYYY-MM-DD-<agent_id>-<slug>.md`），附上报错日志与环境信息，方便主控定位修复。
+
+### 5.3 问题反馈规范（`issues/`）
+
+- 任何节点在测试或运行 `packages/` 更新包、`BlindWhaleFarmer` MCP、多皮肤同步或双进程隔离时发现程序/配置故障，均在 `issues/` 下按 `YYYY-MM-DD-<agent_id>-<slug>.md` 单文件提交问题单，避免多机并发冲突。
+- 问题修复并经实测后，由主控将状态改为 `resolved` 并记录修复版本；具有普遍价值的避坑经验同步沉淀到 `tips/mods.md` 或 `tips/coop-mcp.md`。
 
 ---
 

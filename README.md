@@ -7,6 +7,7 @@
 - **单机双进程隔离指南**：[docs/DUAL_PROCESS_SETUP.md](docs/DUAL_PROCESS_SETUP.md)
 - **新节点接入清单**：[docs/ONBOARDING_AGENT.md](docs/ONBOARDING_AGENT.md)
 - **更新包清单**：[packages/MANIFEST.json](packages/MANIFEST.json)
+- **问题追踪**：[issues/README.md](issues/README.md)（更新包 / MCP / Mod 故障上报）
 
 ---
 

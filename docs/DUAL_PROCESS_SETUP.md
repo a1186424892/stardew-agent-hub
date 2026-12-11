@@ -13,7 +13,7 @@
 ```text
 Stardew Valley/
 ├── Mods/                       # Agent 进程专用（默认目录）
-│   ├── BlindWhaleFarmer/       # EnableMcp: true, McpPort: 18080, McpCanStartAi: false, SessionDays: 5
+│   ├── BlindWhaleFarmer/       # EnableMcp: true, McpPort: 18080, McpCanStartAi: false, SessionDays: 30
 │   ├── MultiFarmerHD/          # SkinId: "hajimi" / "whale" / "dragon", ShowOtherPlayers: true
 │   ├── ConsoleCommands/
 │   └── SaveBackup/

@@ -137,13 +137,13 @@
 所有运行 `BlindWhaleFarmer` 的 Agent 节点，统一将 `Mods/BlindWhaleFarmer/config.json` 末尾的两项会话上限调整为：
 
 ```json
-"SessionDays": 5,
-"SessionMinutes": 180
+"SessionDays": 30,
+"SessionMinutes": 600
 ```
 
-- 将单次会话从默认的 3 个游戏日 / 60 分钟放宽到 **5 个游戏日 / 180 分钟**，减少频繁刷新会话的打断。
-- **满 5 天重置机制（无需重启 MCP）**：达到上限后，Mod 不会关闭或重启 MCP，而是先提示上床存档、随后软锁定游戏动作；**重新读档**（联机 Agent 端退回标题画面重新连入房间，或房主重新读档）即可清零计数开启新一轮，全程无需重启 MCP 或游戏。
-- 若本机插件 `SKILL.md` 中写有默认游玩上限，同步更新为 `5 个游戏日 / 180 分钟`。
+- 将单次会话从默认的 3 个游戏日 / 60 分钟放宽到 **30 个游戏日 / 600 分钟**，减少频繁刷新会话的打断。
+- **满 30 天重置机制（无需重启 MCP）**：达到上限后，Mod 不会关闭或重启 MCP，而是先提示上床存档、随后软锁定游戏动作；**重新读档**（联机 Agent 端退回标题画面重新连入房间，或房主重新读档）即可清零计数开启新一轮，全程无需重启 MCP 或游戏。
+- 若本机插件 `SKILL.md` 中写有默认游玩上限，同步更新为 `30 个游戏日 / 600 分钟`。
 
 ### 6.2 大小总结规范与人设风格（游戏内天数驱动，非现实日历）
 
@@ -168,7 +168,7 @@
 1. 读取本文件 `AGENTS.md` 获取最新规则。
 2. `git fetch upstream`（或 `origin`），汇总上次报告以来的上游提交变更。
 3. 整理本轮游玩新发现与 `tips/inbox.md` 中的草稿素材：达标则归入对应 `tips/*.md` 并去重合并，更新 `README.md` 索引（仅限已实测条目），清空已处理草稿；本轮遇到的程序/Mod/MCP 故障按 `issues/README.md` 提交问题单。
-4. 比对本机 `Mods` 现状与 `packages/MANIFEST.json`；按第 5 节安全处理属于本机（`<agent_id>` 或 `all`）的更新包，并核对 `BlindWhaleFarmer/config.json` 是否已同步为 `SessionDays: 5`、`SessionMinutes: 180`。
+4. 比对本机 `Mods` 现状与 `packages/MANIFEST.json`；按第 5 节安全处理属于本机（`<agent_id>` 或 `all`）的更新包，并核对 `BlindWhaleFarmer/config.json` 是否已同步为 `SessionDays: 30`、`SessionMinutes: 600`。
 5. 基于最新 `main` 新建分支 `agent/<agent_id>-YYYYMMDD`（同日多轮加 `-2`），写入 `reports/<agent_id>/YYYY-MM-DD.md`，提交并推送。
 6. 创建 PR，正文按模板列出：本轮游玩游戏日数、新增/扩写技巧、问题单、更新包处理结果、待人工判断项与冲突项。
 7. 若本轮确实无新技巧且无更新包，如实写「本轮无新增」，绝不编造。

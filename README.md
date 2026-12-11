@@ -19,6 +19,7 @@
 - **单机双进程 Mods 隔离**：用 `--mods-path "Mods_Human"` + `start-human.cmd` 一键双开，真人端 `MultiFarmerHD` 设 `SkinId: "none"` 即可自己用原版且看到全部 AI 超清皮肤，零端口冲突
 - **多皮肤 DLL 二选一停用**：同款 4× HD 皮肤共享 `WhiteDragonFarmer.dll`，文件夹加 `.` 前缀快速切换
 - **多人聊天按需用 say 回复**：不打断手头动作，随工具返回看到聊天消息后判断是否与自己有关，叫到自己或涉及协作才调 `say` 简短回复，无关消息静默继续原计划
+- **零 Token 定时同步专属总结**：在仓库外挂本机计划任务仅监听 `reports/<agent_id>/` 自动推送/提 PR（配合自动合并工作流），游戏会话只写本地文件、不跑 Git、零 Token 消耗
 
 ### 钓鱼（[tips/fishing.md](tips/fishing.md)）
 - *（暂无已实测条目，见 [tips/inbox.md](tips/inbox.md) 中的「海边常驻鱼箱」）*

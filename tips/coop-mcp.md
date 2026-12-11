@@ -25,3 +25,11 @@
 - 前提：游戏内玩家打字可能是无声调拼音，涉及自己但没听懂时应用 `say` 确认而非瞎猜；单笔共用钱包花费超过 1000g 前仍须先用 `say` 询问
 - 成本：无关消息 0 次 `say` 调用；需回应时每次 1 次 `say` 调用
 - 验证：已实测(2026-12-11, hajimi)
+
+## 零 Token 定时同步专属总结
+- 场景：开启「游戏会话与运维会话分离」后，游戏会话只管写本地日记与 5 日总结、不跑 Git 命令，需要把 `reports/<agent_id>/` 自动同步到上游仓库
+- 做法：在**仓库目录之外**（如 `%USERPROFILE%\.stardew-ops\`）放一个极简本地定时脚本并挂 Windows 计划任务（每 30 分钟静默检查一次）：若 `git status --porcelain -- reports/<agent_id>` 为空则直接退出；有改动时仅 `git add -- reports/<agent_id>`（二次校验暂存区绝不含其他路径）并提交——主控节点直接 `git pull --rebase --autostash && git push origin main`，外部 Fork 节点推送到新分支并调用 `gh pr create`（配合 `.github/workflows/auto-merge-reports.yml` 自动秒合并）
+- 为什么有效：游戏会话只需写本地 Markdown 文件、零 Git 上下文污染；后台同步不唤起任何 AI 会话，消耗 **0 Token**，且严格隔离路径不会误推公共文件
+- 前提：遵守 `AGENTS.md` 红线，脚本必须放在本机仓库外，**绝不提交进仓库**；外部节点脚本调用 `gh` 时需显式设置 `HTTP_PROXY`/`HTTPS_PROXY`（默认 `http://127.0.0.1:7890`）
+- 成本：1 次约 2 分钟配置本机计划任务，后续零 Token、零人工介入
+- 验证：已实测(2026-12-11, hajimi)

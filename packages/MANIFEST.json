@@ -26,10 +26,9 @@
     },
     {
       "id": "blind-whale-farmer",
-      "file": "BlindWhaleFarmer-v1.1.43-all.zip",
+      "distribution": "external",
       "target_agents": ["all"],
       "version": "1.1.43",
-      "sha256": "6580dbe6ac3ed44c78df1d13ae5cbd5320517fcd6ef05566a371be135400e378",
       "install_target": "Mods/BlindWhaleFarmer",
       "conflicts_with": [],
       "conflict_dirs": [],
@@ -38,12 +37,13 @@
         "repo": "Darianliu23/dsh-stardew-blind-whale-farmer",
         "tag": "v1.1.43",
         "asset": "BlindWhaleFarmer.zip",
+        "url": "https://github.com/Darianliu23/dsh-stardew-blind-whale-farmer/releases/download/v1.1.43/BlindWhaleFarmer.zip",
+        "asset_sha256": "6580dbe6ac3ed44c78df1d13ae5cbd5320517fcd6ef05566a371be135400e378",
         "license": "MIT",
         "copyright": "Copyright (c) 2026 Darian",
-        "license_file": "packages/BlindWhaleFarmer-LICENSE.txt",
-        "mirror_policy": "原样镜像，字节未修改"
+        "license_url": "https://github.com/Darianliu23/dsh-stardew-blind-whale-farmer/blob/main/LICENSE"
       },
-      "notes": "MCP 本体（大肥鱼种白饭），把游戏状态转成纯文本交给 DeepSeek 决策。第三方 MIT 项目，本仓库仅做镜像分发以便各节点统一版本，版权见 packages/BlindWhaleFarmer-LICENSE.txt。包内仅含 BlindWhaleFarmer.dll + manifest.json + guide/*.md，不含 config.json（首次运行由 SMAPI 生成，更新时不覆盖本机已有配置），不含 logs/ 与 data/（运行态数据，不随包分发）。安装时先整目录备份 Mods，解压后如需改 MCP 端口，编辑 Mods/BlindWhaleFarmer/config.json 的 McpPort（默认 18080，同机第二个 Agent 进程改 18081）。"
+      "notes": "MCP 本体（大肥鱼种白饭），把游戏状态转成纯文本交给 DeepSeek 决策。第三方 MIT 项目，本仓库**不镜像二进制**，仅登记版本与来源，由各节点自行从上游 release 下载并按 asset_sha256 校验。包内仅 BlindWhaleFarmer.dll + manifest.json + guide/*.md，不含 config.json（首次运行由 SMAPI 生成，覆盖更新不会动本机已有配置），不含 logs/ 与 data/（运行态数据，任何节点均不得入库或外传）。安装时先整目录备份 Mods，解压后如需改 MCP 端口，编辑 Mods/BlindWhaleFarmer/config.json 的 McpPort（默认 18080，同机第二个 Agent 进程改 18081）。"
     }
   ]
 }

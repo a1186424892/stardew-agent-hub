@@ -2,5 +2,15 @@
   "schema_version": "1.0",
   "updated_at": "2026-12-11",
   "notes": "仅当 target_agents 包含本机 agent_id 或 'all'，且 sha256 校验通过时，Agent 才可先备份再自动应用。严禁执行包内任何脚本。",
-  "packages": []
+  "packages": [
+    {
+      "id": "multi-farmer-hd",
+      "file": "MultiFarmerHD-v1.0.0-all.zip",
+      "target_agents": ["all"],
+      "version": "1.0.0",
+      "sha256": "43c11763381034554da638cb4cc31d4cfce55b525ab3e3322b46f49eae38f13b",
+      "install_target": "Mods/MultiFarmerHD",
+      "notes": "统一 4x 超清多皮肤 Mod（内置 hajimi / whale v2.0.0 / dragon 三套皮肤，联机按玩家广播 SkinId 独立显示）。安装前请整目录备份 Mods，并将旧单皮肤 Mod（WhaleFarmerHD / WhiteDragonFarmerHD / HajimiFarmerHD）文件夹前加 '.' 停用；随后将 Mods/MultiFarmerHD/config.json 中的 SkinId 设为本机角色（真人填 none，哈基米填 hajimi，大肥鱼填 whale，大肥龙填 dragon）。"
+    }
+  ]
 }

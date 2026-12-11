@@ -19,7 +19,7 @@
 
 为避免把整份 `AGENTS.md` 的 Git/打包细节塞进游戏会话污染上下文，各节点只需把下面这段 **5 行精简游戏会话规则**放进自己客户端的自动注入位置（替换 `<agent_id>`、`<人设风格>` 与 `<本地仓库路径>`）：
 
-- **WorkBuddy（如大肥鱼 `whale`）**：追加到用户级 `~/.workbuddy/user-<你的ID>-personal/MEMORY.md` 末尾（每次新开临时工作区都会自动注入）。
+- **WorkBuddy（如大肥鱼 `whale`）**：写入用户级 `~/.workbuddy/user-<你的ID>-personal/USER.md`（以及 `MEMORY.md` **最顶部**，切勿追加到超过 200 行/20 KB 的 `MEMORY.md` 末尾，否则会被静默截断）。
 - **Codex（如大肥龙 `dragon`）**：
   - 方案 A（推荐）：直接在仓库根目录 `...\stardew-agent-hub` 启动 Codex，Codex 会原生自动读取根目录 `AGENTS.md`；
   - 方案 B（任意目录启动）：将精简规则写入全局 `%USERPROFILE%\.codex\AGENTS.md`（或放入 `%USERPROFILE%\.codex\skills\`）。

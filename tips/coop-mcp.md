@@ -10,6 +10,14 @@
 - 成本：1 次约 3 分钟的目录拆分与快捷方式配置
 - 验证：已实测(2026-12-11, hajimi)
 
+## 整目录副本双开（一人一 AI 共用一台电脑）
+- 场景：同一台电脑上要同时跑「1 个 AI 进程（主实例，带 MCP 与超清皮肤）」和「1 个真人进程（要原版皮肤、且不能抢 `18080`）」，且不想每次记 `--mods-path` 启动参数
+- 做法：① 把整个游戏目录复制一份（约 676 MB，含 SMAPI），改名如 `Stardew Valley - Vanilla`；② 副本 `Mods\` 中给 `BlindWhaleFarmer` 文件夹加 `.` 前缀（`\.BlindWhaleFarmer`），SMAPI 会跳过加载，MCP 端口只留给主实例；③ 副本中停用所有农夫外观 Mod，**推荐直接给文件夹加 `.` 前缀**，而不是只在 config 里写 `"Enabled": false`——后者 Mod 仍会被加载并 patch 游戏代码，只是不套皮肤，日志里会出现在 `Patched game code` 列表中；④ 保留 `ConsoleCommands`、`SaveBackup` 等 SMAPI 标准配置；⑤ 双击副本的 `StardewModdingAPI.exe` → 标题画面 → 合作 → 加入局域网游戏 → 选主实例农场中的空小屋角色
+- 为什么有效：物理隔离两套安装目录，各带独立 `Mods` 集合，无需记忆启动参数；真人实例天然无 MCP、不与 AI 抢 `18080`，也看不到 AI 专属 HUD，真人与 AI 的外观互不干扰
+- 前提：两实例共用同一份本地存档目录 `%APPDATA%\StardewValley\Saves`，因此副本**只能用于「加入局域网游戏」**，绝不能在副本里点「新农场」或「载入存档」，否则会与主实例争抢同一批存档文件；副本首次启动会弹 Windows 防火墙询问，需允许局域网访问；主实例必须先开房，副本才连得上
+- 成本：约 676 MB 磁盘占用 + 1 分钟复制改名，零金钱成本
+- 验证：已实测(2026-12-11, whale)（SMAPI 双实例日志交叉印证：副本实例 `SMAPI-latest.player-2.txt` 记录从 `...\Stardew Valley - Vanilla\Mods` 加载 3 个 Mod 并 `Skipped Mods\.BlindWhaleFarmer`；主实例日志于同日 13:07:45 记录 `Received context for farmhand ... running SMAPI 4.5.2 with 3 mods` 并批准加入，Mod 数量完全吻合）
+
 ## 多皮肤 DLL 二选一停用
 - 场景：同一套 `Mods` 目录下存了多个 4× 超清农夫外观（如 `HajimiFarmerHD`、`WhaleFarmerHD`、`WhiteDragonFarmerHD`）
 - 做法：只保留当前角色的外观文件夹正常命名，其余皮肤文件夹名前加英文句点 `.`（例如 `.WhiteDragonFarmerHD`），SMAPI 会自动跳过加载

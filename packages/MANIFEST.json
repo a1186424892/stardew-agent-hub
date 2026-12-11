@@ -43,7 +43,7 @@
         "copyright": "Copyright (c) 2026 Darian",
         "license_url": "https://github.com/Darianliu23/dsh-stardew-blind-whale-farmer/blob/main/LICENSE"
       },
-      "notes": "MCP 本体（大肥鱼种白饭），把游戏状态转成纯文本交给 DeepSeek 决策。第三方 MIT 项目，本仓库**不镜像二进制**，仅登记版本与来源，由各节点自行从上游 release 下载并按 asset_sha256 校验。包内仅 BlindWhaleFarmer.dll + manifest.json + guide/*.md，不含 config.json（首次运行由 SMAPI 生成，覆盖更新不会动本机已有配置），不含 logs/ 与 data/（运行态数据，任何节点均不得入库或外传）。安装时先整目录备份 Mods，解压后如需改 MCP 端口，编辑 Mods/BlindWhaleFarmer/config.json 的 McpPort（默认 18080，同机第二个 Agent 进程改 18081）。"
+      "notes": "MCP 本体（大肥鱼种白饭），把游戏状态转成纯文本交给 AI 决策。第三方 MIT 项目，本仓库**不镜像二进制**，仅登记版本与来源，由各节点自行从上游 release 下载并按 asset_sha256 校验。包内仅 BlindWhaleFarmer.dll + manifest.json + guide/*.md，不含 config.json（首次运行由 SMAPI 生成，覆盖更新不会动本机已有配置），不含 logs/ 与 data/（运行态数据，任何节点均不得入库或外传）。安装时先整目录备份 Mods；统一建议在 Mods/BlindWhaleFarmer/config.json 中设置 SessionDays=5、SessionMinutes=180（如需改 MCP 端口，改 McpPort，默认 18080，同机第二个 Agent 进程改 18081）。"
     }
   ]
 }

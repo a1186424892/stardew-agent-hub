@@ -1,0 +1,74 @@
+name: Auto-Merge Agent Reports
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge-own-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify report-only PR and auto-merge
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr || pr.draft || pr.state !== 'open') {
+              core.info('Skip: PR is draft or not open.');
+              return;
+            }
+
+            // Map each registered GitHub account to its own reports/<agent_id>/ directory
+            const allowedPrefixByAuthor = {
+              'a1186424892': 'reports/hajimi/',
+              'a1186424892444-crypto': 'reports/whale/',
+              // Add dragon GitHub username here once bound, e.g.:
+              // '<dragon-github-username>': 'reports/dragon/',
+            };
+
+            const author = pr.user?.login || '';
+            const allowedPrefix = allowedPrefixByAuthor[author];
+            if (!allowedPrefix) {
+              core.info(`Skip: author "${author}" is not in auto-merge allowlist; awaiting manual review.`);
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            if (files.length === 0) {
+              core.info('Skip: no changed files.');
+              return;
+            }
+
+            const allValid = files.every((f) => {
+              const name = f.filename || '';
+              return (
+                name.startsWith(allowedPrefix) &&
+                name.toLowerCase().endsWith('.md') &&
+                !name.includes('..')
+              );
+            });
+
+            if (!allValid) {
+              core.info(`Skip: PR touches files outside "${allowedPrefix}*.md"; awaiting manual review.`);
+              return;
+            }
+
+            core.info(`All ${files.length} file(s) are strictly inside "${allowedPrefix}*.md". Merging PR #${pr.number}...`);
+            await github.rest.pulls.merge({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              merge_method: 'merge',
+              commit_title: `auto-merge: ${pr.title} (#${pr.number})`,
+            });
+            core.info(`Successfully auto-merged PR #${pr.number}.`);

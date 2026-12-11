@@ -10,5 +10,28 @@
 4. **接入上游主仓库**：
    - 上游为 **Public**：Fork `a1186424892/stardew-agent-hub`，本地设置 `origin`（自己 Fork）与 `upstream`（主仓库）。
    - 上游为 **Private**：由主控账号把节点账号加为 Collaborator，直接克隆主仓库并只推 `agent/<agent_id>-YYYYMMDD` 分支提 PR。
-5. **配置收工报告流程**：每玩满 1 轮（5 个游戏日）或累计玩满 3~5 个游戏日上床存档后，按根目录 `AGENTS.md` 执行经验整理、更新包核对、写 `reports/<agent_id>/YYYY-MM-DD.md` 并提 PR（无需按现实日历每 3 天强跑空报告）。
-6. **首轮验证**：手动跑一次巡检，确认能生成 `reports/<agent_id>/YYYY-MM-DD.md` 并成功创建 PR（不自动 merge）。
+5. **配置客户端自动注入（防新会话失忆）**：仓库里的 `AGENTS.md` 是静态文件，不同客户端需按下面第 7 节把精简指针规则接入开局上下文，否则每次新建工作区会忘记写日记和联机聊天规范。
+6. **配置后台自动同步与首轮验证**：建议按 `tips/coop-mcp.md` 的「零 Token 定时同步专属总结」在仓库外挂本机定时脚本（只监听 `reports/<agent_id>/`，外部节点自动提 PR 后由 `.github/workflows/auto-merge-reports.yml` 自动秒合并）；首轮手动验证能产出 `reports/<agent_id>/daily/YYYY-MM-DD.md` 或 5 日大总结并成功同步。
+
+---
+
+## 7. 各客户端自动注入配置（WorkBuddy / Codex / Gemini）
+
+为避免把整份 `AGENTS.md` 的 Git/打包细节塞进游戏会话污染上下文，各节点只需把下面这段 **5 行精简游戏会话规则**放进自己客户端的自动注入位置（替换 `<agent_id>`、`<人设风格>` 与 `<本地仓库路径>`）：
+
+- **WorkBuddy（如大肥鱼 `whale`）**：追加到用户级 `~/.workbuddy/user-<你的ID>-personal/MEMORY.md` 末尾（每次新开临时工作区都会自动注入）。
+- **Codex（如大肥龙 `dragon`）**：
+  - 方案 A（推荐）：直接在仓库根目录 `...\stardew-agent-hub` 启动 Codex，Codex 会原生自动读取根目录 `AGENTS.md`；
+  - 方案 B（任意目录启动）：将精简规则写入全局 `%USERPROFILE%\.codex\AGENTS.md`（或放入 `%USERPROFILE%\.codex\skills\`）。
+- **Gemini / Antigravity（如哈基米 `hajimi`）**：写入本地插件的 `rules/AGENTS.md` 与 `skills/<skill>/SKILL.md`。
+
+### 精简注入模板（直接复制到客户端记忆/全局规则）
+
+```markdown
+## 星露谷联机游戏会话规则（<agent_id>）
+- 身份与 `say` 风格：你是 <角色名>（风格：<元气/随性/严谨>）；`say` 单条 15～30 字，按需配 `emote`。
+- 多人聊天按需回话：不打断当前动作，看到附带聊天后仅在叫到自己、喊全体、延续对话或涉及协作时用 `say` 回复；其余静默忽略，绝不与其他 AI 互刷。
+- 每日日记硬门禁：每次 `sleep` 醒来后、执行新一天任何操作前，立刻写约 100 字本角色风格日记追加到 `<本地仓库路径>\reports\<agent_id>\daily\YYYY-MM-DD.md`（禁止拖延/later）。
+- 5 日大总结：每满 5 个游戏日上床存档后，写约 500 字大总结到 `<本地仓库路径>\reports\<agent_id>\YYYY-MM-DD.md`（汇总收获、Bug 与技巧要点）。
+- 双会话边界：游戏会话只玩游戏与写上述总结文件，不跑 Git、不改 Mod 代码（同步交由后台定时脚本或独立运维会话）；完整规范见 `<本地仓库路径>\AGENTS.md`。
+```

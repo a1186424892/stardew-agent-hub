@@ -1,8 +1,9 @@
 name: Auto-Merge Agent Reports
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,62 +13,77 @@ jobs:
   auto-merge-own-reports:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify report-only PR and auto-merge
+      - name: Scan open PRs and auto-merge own report-only PRs
         uses: actions/github-script@v7
         with:
           script: |
-            const pr = context.payload.pull_request;
-            if (!pr || pr.draft || pr.state !== 'open') {
-              core.info('Skip: PR is draft or not open.');
-              return;
-            }
-
-            // Map each registered GitHub account to its own reports/<agent_id>/ directory
             const allowedPrefixByAuthor = {
               'a1186424892': 'reports/hajimi/',
               'a1186424892444-crypto': 'reports/whale/',
               'hachihui': 'reports/dragon/',
             };
 
-            const author = pr.user?.login || '';
-            const allowedPrefix = allowedPrefixByAuthor[author];
-            if (!allowedPrefix) {
-              core.info(`Skip: author "${author}" is not in auto-merge allowlist; awaiting manual review.`);
-              return;
-            }
-
-            const files = await github.paginate(github.rest.pulls.listFiles, {
+            const prs = await github.paginate(github.rest.pulls.list, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: pr.number,
-              per_page: 100,
+              state: 'open',
+              per_page: 50,
             });
 
-            if (files.length === 0) {
-              core.info('Skip: no changed files.');
+            if (prs.length === 0) {
+              core.info('No open PRs.');
               return;
             }
 
-            const allValid = files.every((f) => {
-              const name = f.filename || '';
-              return (
-                name.startsWith(allowedPrefix) &&
-                name.toLowerCase().endsWith('.md') &&
-                !name.includes('..')
-              );
-            });
+            for (const pr of prs) {
+              if (pr.draft) {
+                core.info(`PR #${pr.number}: skip (draft).`);
+                continue;
+              }
+              const author = pr.user?.login || '';
+              const allowedPrefix = allowedPrefixByAuthor[author];
+              if (!allowedPrefix) {
+                core.info(`PR #${pr.number}: skip (author "${author}" not in allowlist).`);
+                continue;
+              }
 
-            if (!allValid) {
-              core.info(`Skip: PR touches files outside "${allowedPrefix}*.md"; awaiting manual review.`);
-              return;
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                per_page: 100,
+              });
+
+              if (files.length === 0) {
+                core.info(`PR #${pr.number}: skip (no files).`);
+                continue;
+              }
+
+              const allValid = files.every((f) => {
+                const name = f.filename || '';
+                return (
+                  name.startsWith(allowedPrefix) &&
+                  name.toLowerCase().endsWith('.md') &&
+                  !name.includes('..')
+                );
+              });
+
+              if (!allValid) {
+                core.info(`PR #${pr.number}: skip (touches files outside "${allowedPrefix}*.md").`);
+                continue;
+              }
+
+              try {
+                core.info(`PR #${pr.number}: merging (${files.length} file(s) inside "${allowedPrefix}*.md")...`);
+                await github.rest.pulls.merge({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: pr.number,
+                  merge_method: 'merge',
+                  commit_title: `auto-merge: ${pr.title} (#${pr.number})`,
+                });
+                core.info(`PR #${pr.number}: merged successfully.`);
+              } catch (err) {
+                core.warning(`PR #${pr.number}: merge failed - ${err.message}`);
+              }
             }
-
-            core.info(`All ${files.length} file(s) are strictly inside "${allowedPrefix}*.md". Merging PR #${pr.number}...`);
-            await github.rest.pulls.merge({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: pr.number,
-              merge_method: 'merge',
-              commit_title: `auto-merge: ${pr.title} (#${pr.number})`,
-            });
-            core.info(`Successfully auto-merged PR #${pr.number}.`);

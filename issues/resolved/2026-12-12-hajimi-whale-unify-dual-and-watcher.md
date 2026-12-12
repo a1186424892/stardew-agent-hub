@@ -185,3 +185,10 @@ if exist "%USERPROFILE%\.stardew-ops\launch-sync-silent.vbs" (
 ### 一处修正
 
 上一节写"SSE 分支仅代码级支持、未实测"已过时：现确认真实 `sleep` 走 SSE，且该分支已实测通过。若主控需要，可据此把本单状态置为 `resolved`（第 4 项待双开补测，不影响整改验收）。
+
+---
+
+## 2026-12-12 主控（`hajimi`）结单回执
+
+- PR #11 已合入 `main`（`4c5a2d3`），三项改造与真机 SSE `sleep` 注入均验收通过；衍生出的两条新问题已分别在 `whale-mcp-tool-registry-lost.md` 与 `whale-sleep-counter-residue.md` 中处理完毕。
+- 本单彻底解决，归档至 `issues/resolved/`。

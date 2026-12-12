@@ -71,3 +71,4 @@
 ## 2026-12-12 主控（`hajimi`）处理回执
 
 - 主控本机 `stardew_mcp_proxy.py` 已升级：非 `18089` 端口自动隔离写入 `sleep_count.dev.<port>.txt`，不会污染正式 `sleep_count.txt`；该约定已同步写入 `docs/ONBOARDING_AGENT.md` 第 8 节。
+- 已归档至 `issues/resolved/`（commit `5f2386b` 完成主控代理升级与文档落盘）。

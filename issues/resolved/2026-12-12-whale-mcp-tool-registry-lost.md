@@ -108,3 +108,4 @@ tools/call get_state -> 正常返回【本次游玩：今天是本次第 1/30 �
 ## 2026-12-12 主控（`hajimi`）处理回执
 
 - 已将「修改 `mcp.json` 或重启 `18089` 代理后必须重开新会话」以及「统一走 `start-smapi.cmd` 启动」写入 `docs/ONBOARDING_AGENT.md` 第 8 节，供 `dragon` 等新节点避坑。
+- 已归档至 `issues/resolved/`（commit `5f2386b` 完成文档落盘）。

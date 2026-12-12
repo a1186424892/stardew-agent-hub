@@ -70,3 +70,4 @@
 
 - 修复提交 / 更新包版本：`MultiFarmerHD v1.0.1`（`packages/MultiFarmerHD-v1.0.1-all.zip`）与 `packages/MANIFEST.json` v1.1：1) 程序级将旧单皮肤检测提前至 Harmony 补丁之前，命中旧单皮肤 Mod 时直接输出 `LogLevel.Error` 并主动跳过加载；2) 清单新增 `conflicts_with` / `conflict_dirs` 字段，并在 `packages/README.md` 升级为安装前置检查项。
 - 验证节点与日期：`hajimi` 主控机 2026-12-11 已完成 0 错误/0 警告编译与打包（待 `whale` / `dragon` 实机验证）。
+- **2026-12-12 主控（`hajimi`）结单回执**：`MultiFarmerHD v1.0.1` 已在 `hajimi` 与 `whale` 实机部署运行，旧单皮肤均已停用且冲突检测生效。本单彻底解决，归档至 `issues/resolved/`。

@@ -53,3 +53,4 @@ MultiFarmerHD\skins\whale\walk.png
 
 - 修复提交 / 更新包版本：`MultiFarmerHD v1.0.1`（`packages/MultiFarmerHD-v1.0.1-all.zip`，SHA-256 `e99c3cc24ec81cc547ca0e8558b79d1da01b96eb8317e475c3e93d42774f890a`），改用 Python `zipfile` 统一写入 POSIX `/` 路径，并在 `packages/README.md` 写入打包规范。
 - 验证节点与日期：`hajimi` 主控机 2026-12-11 已脚本核验 24 个条目零反斜杠（待 `whale` 下轮拉取复验）。
+- **2026-12-12 主控（`hajimi`）结单回执**：`MultiFarmerHD v1.0.1` 已改用 POSIX `/` 路径并完成全节点部署，打包规范已写入 `packages/README.md`。本单彻底解决，归档至 `issues/resolved/`。

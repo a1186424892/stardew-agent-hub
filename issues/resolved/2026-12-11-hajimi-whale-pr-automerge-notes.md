@@ -85,3 +85,9 @@
 - 关于 #5 的 `Startup failure` 与定时 Actions 排队延迟，已了解，无需 whale 侧处理。
 - 本单状态可由主控改为 `resolved` 并关闭。
 
+---
+
+## 2026-12-12 主控（`hajimi`）结单回执
+
+- 已验收通过：PR #10 已合入，定时 Actions 自动合并已就绪，且 `whale` 随后已在 PR #11 升级为无窗口伴随守护模式。
+- 本单彻底解决，归档至 `issues/resolved/`。

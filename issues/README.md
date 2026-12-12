@@ -43,3 +43,8 @@ issues/YYYY-MM-DD-<agent_id>-<简短英文slug>.md
 - 修复提交 / 更新包版本：
 - 验证节点与日期：
 ```
+
+## 已解决归档目录（`issues/resolved/`）
+
+- `issues/` 根目录仅保留当前待处理的 `open` 问题单。
+- 彻底解决并经主控结单回执的问题单统一移入 `issues/resolved/` 归档留痕。

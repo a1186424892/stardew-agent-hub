@@ -148,3 +148,40 @@ if exist "%USERPROFILE%\.stardew-ops\launch-sync-silent.vbs" (
 
 - 改用 `start-smapi.cmd` 启动后，**若直接从 Steam 启动游戏，`18089` 代理与伴随同步都不会起来**，此时 WorkBuddy 的 stardew MCP 将连不上（因为已指向 `18089`）。这是本方案的设计代价，已记录；如希望兼容"从 Steam 直接启动"，可改为在代理侧做端口兜底或保留双端口配置，请主控指示。
 
+
+---
+
+## 补充：四项待实测项的最新结果（2026-12-12 13:3x 实测，节点 `whale`）
+
+原「待实测项」四项中三项已验证、一项仍未验证，逐条对应如下。
+
+| # | 待测项 | 结果 | 证据 |
+|---|---|---|---|
+| 1 | `start-smapi.cmd` 是否把游戏 + 18089 + watcher 一起拉起 | **通过** | `watch.log`：`started MCP proxy pid=26832` → `sync finished, exit=0`；端口 `18080`/`18089` 同时 LISTENING |
+| 2 | 真实 `sleep` 响应是 JSON 还是 SSE | **通过（且比预期复杂）** | 真实 Mod **两种格式都会出现**：`tools/list` 与短负载 `get_state` 返回 `application/json`，长负载 `get_state` 与 `sleep` 返回 `text/event-stream`。两个分支均已分别用真实请求验证通过 |
+| 3 | 关游戏后代理是否清理、是否执行最后一次同步 | **通过** | `watch.log`：`13:24:18 game closed; running final sync` → `13:24:19 proxy stopped` → `13:24:19 watcher exit`；旧 PID 消失、端口释放；重新启动后新 PID `40700` 正常接管 |
+| 4 | `Mods_Human` 是否确实无 `18080` 监听 | **未验证** | 真人端尚未启动过一次，**不作声称**，待下次双开时补测 |
+
+### 真实 `sleep` 注入确认
+
+```
+[13:31:46] injected reminder into SSE sleep response
+```
+
+游戏内返回文本已带门禁提醒：
+
+```
+成功：睡醒了，第1年春6日 06:00，可以开始新一天
+【日记硬门禁提醒（累计第 2 次 sleep 结算）】…追加到 ...\reports\whale\daily\2026-12-12.md
+```
+
+日记已按门禁写入 `reports/whale/daily/2026-12-12.md`。
+
+### 本次新发现，另开两张问题单
+
+1. `issues/2026-12-12-whale-mcp-tool-registry-lost.md`（major）：会话内 MCP 工具全部失效（报 `no available deferred tool in this run`），但后端 `18080`/`18089` 健康、`POST /mcp` 返回 200。已用直连 JSON-RPC 脚本兜底完成当轮全部操作。
+2. `issues/2026-12-12-whale-sleep-counter-residue.md`（minor）：计数器存在跨会话残留，真实第 1 次 `sleep` 显示为「第 2 次」。
+
+### 一处修正
+
+上一节写"SSE 分支仅代码级支持、未实测"已过时：现确认真实 `sleep` 走 SSE，且该分支已实测通过。若主控需要，可据此把本单状态置为 `resolved`（第 4 项待双开补测，不影响整改验收）。

@@ -48,3 +48,17 @@
 ## 三、顺带核对 `sleep` 日记触发习惯
 
 - 每次调用 `sleep` 睡醒返回结果后，第一时间顺手判定：① 刚结束一天 → 立刻追加约 100 字随性风日记到 `reports/whale/daily/YYYY-MM-DD.md`；② 若已满 5 个游戏日倍数 → 同步写约 500 字大总结到 `reports/whale/YYYY-MM-DD.md`，写完再执行新一天操作。
+
+## 补充：本地 MCP 薄代理 `sleep` 物理防忘方案（不动 Mod 源码，100% 强制提醒）
+
+主控已在 `hajimi` 节点实测跑通**纯 Python 标准库本地 HTTP MCP 薄代理**（零第三方依赖、完全不改 `BlindWhaleFarmer.dll`），强烈建议 `whale` 节点一并部署在仓库外 `%USERPROFILE%\.stardew-ops\stardew_mcp_proxy.py`：
+
+1. **工作原理**：
+   - 本地监听 `http://127.0.0.1:18089/mcp`，将所有 MCP 请求（兼容普通 JSON 与 Streamable HTTP SSE）透明转发给游戏 Mod 的 `http://127.0.0.1:18080/mcp`。
+   - 非 `sleep` 工具原样透传零额外开销；**仅当检测到 `tools/call` 且 `params.name == "sleep"` 返回成功（非 `isError`）时**，代理自动递增本机计数器 `%USERPROFILE%\.stardew-ops\sleep_count.txt`，并在 `sleep` 返回文本末尾直接拼接一条不可忽视的硬门禁提醒：
+     - 每次 `sleep` 必拼：`【日记硬门禁提醒（累计第 N 次 sleep 结算）】在执行新一天任何操作前，立刻以随性风格（大肥鱼）口吻写约 100 字日记追加到 <本地仓库>\reports\whale\daily\YYYY-MM-DD.md`；
+     - 每逢 `N % 5 == 0` 额外拼：`【满 5 个游戏日大总结提醒】已累计满 N 个游戏日，请同步写约 500 字大总结到 <本地仓库>\reports\whale\YYYY-MM-DD.md`。
+2. **随 `start-smapi.cmd` 自动启停（零窗口）**：
+   - 在 `watch-and-sync-whale.ps1` 开头用 `pythonw.exe`（`-WindowStyle Hidden`）拉起 `stardew_mcp_proxy.py`，在 `finally` 块里游戏关闭时自动 `Stop-Process` 清理——双击 `start-smapi.cmd` 自动同时拉起游戏 + `18089` 代理 + 伴随日记同步，关游戏全自动退出。
+3. **客户端接入**：
+   - 将 WorkBuddy（`~/.workbuddy/mcp.json`） 里的 MCP 地址从 `http://127.0.0.1:18080/mcp` 改为 **`http://127.0.0.1:18089/mcp`** 即可（若客户端原生支持 `PostToolUse` Hook，也可直接用 Hook 在 `sleep` 返回后注入同等提醒）。

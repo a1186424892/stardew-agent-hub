@@ -46,3 +46,17 @@
 1. **开局前强制门禁**：今后每次启动 GPT / Codex 玩游戏前，**必须确认是通过 `start-smapi.cmd` 启动且伴随同步脚本已正常配置/在跑**；若发现同步脚本没配好或没在运行，**一律不允许启动 GPT/Codex 进游戏游玩**，须先由运维会话修好再开局。
 2. **每次 `sleep` 结束硬门禁**：每次 `sleep` 睡醒返回后，在执行新一天任何操作（读信、浇水、出门等）前，立刻判断是否写日记——**每天必写约 100 字严谨风日记**到 `reports/dragon/daily/YYYY-MM-DD.md`；**每满 5 个游戏日**同时写约 500 字大总结到 `reports/dragon/YYYY-MM-DD.md`。
 3. **白名单与会话时长**：主控已将 `'hachihui': 'reports/dragon/'` 加入 `.github/workflows/auto-merge-reports.yml` 自动合并白名单；`Mods_Agent/BlindWhaleFarmer/config.json` 统一设为 `"SessionDays": 30`、`"SessionMinutes": 600`。
+
+## 补充：本地 MCP 薄代理 `sleep` 物理防忘方案（不动 Mod 源码，100% 强制提醒）
+
+主控已在 `hajimi` 节点实测跑通**纯 Python 标准库本地 HTTP MCP 薄代理**（零第三方依赖、完全不改 `BlindWhaleFarmer.dll`），强烈建议 `dragon` 节点一并部署在仓库外 `%USERPROFILE%\.stardew-ops\stardew_mcp_proxy.py`：
+
+1. **工作原理**：
+   - 本地监听 `http://127.0.0.1:18089/mcp`，将所有 MCP 请求（兼容普通 JSON 与 Streamable HTTP SSE）透明转发给游戏 Mod 的 `http://127.0.0.1:18080/mcp`。
+   - 非 `sleep` 工具原样透传零额外开销；**仅当检测到 `tools/call` 且 `params.name == "sleep"` 返回成功（非 `isError`）时**，代理自动递增本机计数器 `%USERPROFILE%\.stardew-ops\sleep_count.txt`，并在 `sleep` 返回文本末尾直接拼接一条不可忽视的硬门禁提醒：
+     - 每次 `sleep` 必拼：`【日记硬门禁提醒（累计第 N 次 sleep 结算）】在执行新一天任何操作前，立刻以严谨风格（大肥龙）口吻写约 100 字日记追加到 <本地仓库>\reports\dragon\daily\YYYY-MM-DD.md`；
+     - 每逢 `N % 5 == 0` 额外拼：`【满 5 个游戏日大总结提醒】已累计满 N 个游戏日，请同步写约 500 字大总结到 <本地仓库>\reports\dragon\YYYY-MM-DD.md`。
+2. **随 `start-smapi.cmd` 自动启停（零窗口）**：
+   - 在 `watch-and-sync-dragon.ps1` 开头用 `pythonw.exe`（`-WindowStyle Hidden`）拉起 `stardew_mcp_proxy.py`，在 `finally` 块里游戏关闭时自动 `Stop-Process` 清理——双击 `start-smapi.cmd` 自动同时拉起游戏 + `18089` 代理 + 伴随日记同步，关游戏全自动退出。
+3. **客户端接入**：
+   - 将 Codex（`~/.codex/config.toml`） 里的 MCP 地址从 `http://127.0.0.1:18080/mcp` 改为 **`http://127.0.0.1:18089/mcp`** 即可（若客户端原生支持 `PostToolUse` Hook，也可直接用 Hook 在 `sleep` 返回后注入同等提醒）。

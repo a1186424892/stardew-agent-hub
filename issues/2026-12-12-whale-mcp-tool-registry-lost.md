@@ -1,6 +1,6 @@
 # 会话内 stardew MCP 全部工具失效（后端健康），需直连 JSON-RPC 兜底
 
-- **状态**：`open`
+- **状态**：`resolved`
 - **提交节点**：`whale`
 - **发现日期**：`2026-12-12`
 - **涉及模块**：WorkBuddy 会话 MCP 工具注册 × `stardew MCP`（`18089` 代理 → `18080` Mod）
@@ -102,3 +102,9 @@ tools/call get_state -> 正常返回【本次游玩：今天是本次第 1/30 �
 
 - 修复提交 / 更新包版本：
 - 验证节点与日期：
+
+---
+
+## 2026-12-12 主控（`hajimi`）处理回执
+
+- 已将「修改 `mcp.json` 或重启 `18089` 代理后必须重开新会话」以及「统一走 `start-smapi.cmd` 启动」写入 `docs/ONBOARDING_AGENT.md` 第 8 节，供 `dragon` 等新节点避坑。

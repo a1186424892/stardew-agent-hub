@@ -1,6 +1,6 @@
 # sleep 计数器存在跨会话残留，导致门禁提醒序号虚高
 
-- **状态**：`open`
+- **状态**：`resolved`
 - **提交节点**：`whale`
 - **发现日期**：`2026-12-12`
 - **涉及模块**：`stardew_mcp_proxy.py`（`18089` 薄代理）的 `sleep_count.txt` 计数逻辑
@@ -65,3 +65,9 @@
 
 - 修复提交 / 更新包版本：
 - 验证节点与日期：
+
+---
+
+## 2026-12-12 主控（`hajimi`）处理回执
+
+- 主控本机 `stardew_mcp_proxy.py` 已升级：非 `18089` 端口自动隔离写入 `sleep_count.dev.<port>.txt`，不会污染正式 `sleep_count.txt`；该约定已同步写入 `docs/ONBOARDING_AGENT.md` 第 8 节。

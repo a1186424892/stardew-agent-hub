@@ -26,7 +26,8 @@ Stardew Valley/
 
 ## 启动方式
 
-- **Agent 进程**：直接运行默认 `StardewModdingAPI.exe`（或 `start-smapi.cmd`）。
+- **Agent 进程**：双击 `start-smapi.cmd` 启动 `StardewModdingAPI.exe`，并同步通过 `wscript.exe //B //NoLogo "%USERPROFILE%\.stardew-ops\launch-sync-silent.vbs"` 无窗口拉起伴随日记同步脚本（仅游戏运行期间每 10 分钟同步，退出游戏后自动补推一次并退出，不闪黑框）。
+- **个人重度 Mod 玩家三端拆分（如 `dragon` 节点）**：若本机原本已装大量个人 Mod，可拆为三个入口：`start-smapi.cmd`（AI 专用 `--mods-path "Mods_Agent"` + 伴随同步）、`start-human.cmd`（保留原有大量个人 Mod，不含 `BlindWhaleFarmer`）、`start-human_origin.cmd`（联机纯净版 `--mods-path "Mods_Human_Origin"`，仅留 `SaveBackup` + `MultiFarmerHD` `SkinId: "none"`）。
 - **真人进程**：在游戏根目录新建 `start-human.cmd` 并双击启动（无需复制整套游戏目录，也不用每次记参数）：
   ```bat
   @echo off
